@@ -1,0 +1,135 @@
+@layer textures {
+  :root {
+    --texture-image: none;
+    --ui-texture-opacity: .02;
+    --ui-texture-size: 280px;
+    --ui-texture-blend: normal;
+    --ui-texture-contrast: .5;
+    /* Ruido de ventanas: textures.js los cambia a url(#glass-grain) cuando el control supera 0%. */
+    --ui-grain: saturate(1);
+    --ui-grain-only: none;
+    --ui-tint-grain: none;
+  }
+
+  /*
+   * Modo de fusión del tinte del vidrio: fuera de Normal, el tinte se aplica en el backdrop-filter
+   * del ::before (filtro #glass-tint) y el fondo del elemento queda transparente. Hover y activo
+   * conservan un velo neutro para no perder el feedback.
+   */
+  :root[data-glass-blend]:not([data-glass-blend="normal"]) {
+    --glass: transparent;
+    --glass-hover: rgb(255 255 255 / .06);
+    --glass-active: rgb(255 255 255 / .1);
+  }
+  :root:root :is(.bare, .calendar-day)::before { backdrop-filter: var(--ui-tint-grain); }
+
+  :is(.wallet, .settings-block, .notice, .table-wrap, .empty, .agenda-row, .expenses-figure, .pantry-telemetry,
+      .simulator-period, .mep, .button, .bare, .calendar-day, .icon-button:not(.date-trigger),
+      .nav-item[aria-current="page"], .agenda-tab, .simulator-entry, .texture-field) {
+    position: relative;
+  }
+  :is(.bare, .calendar-day):not(:hover, [aria-pressed="true"]) { background: var(--glass); }
+
+  /*
+   * Cada superficie apila, por debajo de su texto (z-index -1, border-radius heredado):
+   *   ::before  vidrio esmerilado (desenfoque + ruido)
+   *   ::after   textura fusionada con lo que ya está pintado detrás
+   * El elemento no se aísla ni lleva backdrop-filter propio: en Chromium ambas cosas
+   * encierran la fusión en un grupo que solo ve el tinte, y la textura se aplica plana.
+   * Así, mix-blend-mode opera contra el shader desenfocado real.
+   */
+  :is(.sidebar, .wallet, .settings-block, .notice, .table-wrap, .empty, .agenda-row, .expenses-figure,
+      .pantry-telemetry, .simulator-period, .mep, .status:not(:empty), dialog, .calendar, .button, .bare,
+      .calendar-day, .icon-button, .nav-item[aria-current="page"], .agenda-tab, .simulator-entry, .texture-field) {
+    isolation: auto;
+
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    &::before { backdrop-filter: var(--ui-grain-only); }
+
+    &::after {
+      background: var(--texture-image) center / var(--ui-texture-size) auto repeat;
+      mix-blend-mode: var(--ui-texture-blend);
+      filter: contrast(var(--ui-texture-contrast));
+      opacity: var(--ui-texture-opacity);
+    }
+  }
+
+  :is(.sidebar, .wallet, .settings-block, .notice, .table-wrap, .empty, .agenda-row, .expenses-figure,
+      .pantry-telemetry, .simulator-period, .mep, .button, .icon-button, .agenda-tab, .simulator-entry,
+      .texture-field[data-kind="field"]) {
+    backdrop-filter: none;
+    &::before { backdrop-filter: var(--glass-filter) var(--ui-grain); }
+  }
+
+  /*
+   * Diálogos, calendario y avisos viven en la capa superior o fijos: siempre forman su propio
+   * grupo. Conservan el desenfoque en el elemento y la textura se fusiona con su tinte.
+   */
+  :is(.status:not(:empty), dialog, .calendar) {
+    isolation: isolate;
+    backdrop-filter: var(--glass-filter) var(--ui-grain);
+    &::before { display: none; }
+  }
+
+  /* Una superficie dentro de otra muestra la textura de la contenedora, sin duplicarla. */
+  :is(.sidebar, .wallet, .settings-block, .notice, .table-wrap, .empty, .agenda-row, .expenses-figure,
+      .pantry-telemetry, .simulator-period, .mep, dialog, .calendar, .button, .bare, .calendar-day,
+      .icon-button, .nav-item, .agenda-tab, .simulator-entry, .texture-field)
+    :is(.wallet, .settings-block, .notice, .table-wrap, .empty, .agenda-row, .expenses-figure,
+        .pantry-telemetry, .simulator-period, .mep, .button, .bare, .calendar-day, .icon-button,
+        .nav-item[aria-current="page"], .agenda-tab, .simulator-entry, .texture-field)::after {
+    display: none;
+  }
+
+  /*
+   * La barra lateral deja de ser sticky (sticky siempre aísla en Chromium): el desplazamiento
+   * pasa a <main> y la barra queda fija por construcción.
+   */
+  @media (min-width: 721px) {
+    body { height: 100vh; overflow: hidden; }
+    main { height: 100vh; overflow-y: auto; scrollbar-color: rgba(255, 255, 255, .28) #000; }
+    .sidebar { position: relative; inset-block-start: auto; z-index: auto; }
+  }
+
+  .texture-field { display: block; min-width: 0; border-radius: var(--input-radius); }
+  .texture-field[data-kind="field"] {
+    margin-top: 5px;
+    background: var(--glass);
+  }
+  .texture-field[data-kind="field"] > :is(input, select) {
+    background: transparent;
+    backdrop-filter: none;
+  }
+  .texture-field :is(input,select) { margin-top: 0; }
+  .texture-field[data-kind="range"] { grid-column: 1 / -1; border-radius: 999px; }
+  .texture-field[data-kind="range"]::before, .texture-field[data-kind="range"]::after { inset: 9px 0; }
+  .texture-field:is([data-kind="checkbox"],[data-kind="radio"],[data-kind="color"]) { display: inline-flex; }
+  .texture-field:is([data-kind="checkbox"],[data-kind="radio"]) { flex: none; border-radius: 5px; }
+  .shader-switch .texture-field { border-radius: 999px; }
+  .shader-color-row > .texture-field { margin-top: 0; }
+  .glass-filters { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+  .appearance-heading-actions, .texture-toolbar, .texture-commands {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 13px;
+  }
+  .appearance-heading-actions { justify-content: flex-end; }
+  .texture-toolbar {
+    justify-content: space-between; gap: 9px 16px;
+    margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--rule);
+  }
+  .texture-controls { margin-top: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .texture-blend-control { grid-column: 1 / -1; max-width: 440px; }
+  @media (max-width: 700px) { .texture-controls { grid-template-columns: minmax(0, 1fr); } }
+  .appearance .texture-file { margin: 7px 0 0; font: 12px var(--secondary); overflow-wrap: anywhere; }
+  @media (max-width: 790px) {
+    .appearance-header, .appearance-heading-actions { align-items: flex-start; }
+  }
+}

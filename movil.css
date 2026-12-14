@@ -1,0 +1,156 @@
+@layer movil {
+  /* —— Sincronización: pastilla de estado y bloque de Ajustes —— */
+  .sync-pill {
+    appearance: none; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 10px; margin-bottom: 8px;
+    border: 1px solid rgb(255 255 255 / .08); border-radius: 999px; background: rgb(10 10 12 / .6); backdrop-filter: blur(14px);
+    color: var(--silver); font: 600 11.5px/1.2 var(--secondary); cursor: pointer;
+  }
+  .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--faint, #777); }
+  .sync-pill[data-phase="ok"] .sync-dot { background: #a9c4a2; }
+  .sync-pill[data-phase="syncing"] .sync-dot { background: #6bd3e6; animation: sync-pulse 1s ease-in-out infinite; }
+  .sync-pill[data-phase="pending"] .sync-dot, .sync-pill[data-phase="offline"] .sync-dot { background: #f0cc87; }
+  .sync-pill[data-phase="error"] .sync-dot { background: #ff9a9a; }
+  @keyframes sync-pulse { 50% { opacity: .35; } }
+  .sync-status-row { display: flex; align-items: center; gap: 10px; margin: 6px 0 12px; }
+  .sync-status { padding: 6px 12px; border-radius: 999px; background: rgb(255 255 255 / .05); box-shadow: inset 3px 0 0 var(--faint, #777);
+    color: var(--silver); font: 600 13px/1.35 var(--secondary); }
+  .sync-status[data-phase="ok"] { box-shadow: inset 3px 0 0 #a9c4a2; }
+  .sync-status[data-phase="syncing"] { box-shadow: inset 3px 0 0 #6bd3e6; }
+  .sync-status[data-phase="pending"], .sync-status[data-phase="offline"] { box-shadow: inset 3px 0 0 #f0cc87; }
+  .sync-status[data-phase="error"] { box-shadow: inset 3px 0 0 #ff9a9a; }
+  .sync-now { width: 44px; height: 44px; }
+  .sync-form { display: grid; gap: 10px; max-width: 560px; }
+  .sync-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .sync-actions .button, .sync-actions .bare { min-height: 44px; }
+  .sync-help { margin: 12px 0; max-width: 640px; }
+  .sync-help summary { cursor: pointer; color: var(--silver); font: 600 13.5px/1.4 var(--type); min-height: 44px; display: flex; align-items: center; }
+  .sync-help ol { margin: 6px 0 0; padding-left: 20px; color: var(--muted); font: 13px/1.6 var(--secondary); }
+  .sync-subtitle { margin: 22px 0 8px; font-size: 15px; }
+  .sync-note { color: var(--muted); font: 13px/1.5 var(--secondary); max-width: 640px; }
+  .sync-choice { width: min(520px, calc(100% - 28px)); }
+  .sync-choice h2 { margin: 0 0 8px; font-size: 18px; }
+  .sync-choice p { margin: 0 0 14px; color: var(--silver); font: 14px/1.5 var(--secondary); }
+  .sync-choice-options { display: grid; gap: 8px; margin-bottom: 10px; }
+  .sync-choice-options .button { display: grid; justify-items: start; gap: 2px; min-height: 56px; padding: 10px 14px; text-align: left; }
+  .sync-choice-options small { color: var(--muted); font: 12.5px/1.35 var(--secondary); }
+
+  /* La barra inferior y la hoja "Más" solo existen en el celular. */
+  .bottom-nav, .sim-day-tabs { display: none; }
+
+  @media (max-width: 767px) {
+    html { -webkit-tap-highlight-color: transparent; }
+    body { grid-template-columns: minmax(0, 1fr); padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+    .sidebar { display: none; }
+    main { padding: calc(14px + env(safe-area-inset-top)) 14px 24px; }
+    .view-header h1 { font-size: clamp(30px, 9vw, 40px); }
+    /* Sin zoom automático al escribir (iOS) y campos cómodos con el pulgar. */
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea { font-size: 16px; min-height: 44px; }
+
+    /* —— Barra inferior Dark Glass —— */
+    .bottom-nav {
+      position: fixed; z-index: 20; inset: auto 0 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid rgb(255 255 255 / .08);
+      background: rgb(10 10 12 / .78); backdrop-filter: blur(22px) saturate(120%);
+    }
+    .bottom-item {
+      appearance: none; display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 52px; padding: 4px 2px;
+      border: 0; border-radius: 14px; background: transparent; color: var(--muted); cursor: pointer;
+      font: 600 10.5px/1.1 var(--secondary); letter-spacing: .01em;
+      transition: color 180ms var(--ease-precise), background-color 180ms var(--ease-precise), scale 140ms var(--ease-precise);
+    }
+    .bottom-item svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .bottom-item:not(.is-active):is(:hover, :focus) { background: transparent; }
+    .bottom-item:focus-visible { outline: 2px solid rgb(215 226 255 / .85); outline-offset: -2px; }
+    .bottom-item.is-active { color: var(--paper); background: rgb(255 255 255 / .08); box-shadow: inset 0 3px 0 rgb(255 255 255 / .55); }
+    .bottom-item:active { scale: .94; }
+
+    .more-sheet { padding: 10px 16px calc(18px + env(safe-area-inset-bottom)); }
+    .more-title { margin: 4px 4px 10px; font-size: 17px; }
+    .more-list { display: grid; gap: 6px; }
+    .more-item {
+      appearance: none; min-height: 52px; padding: 0 16px; border: 1px solid rgb(255 255 255 / .08); border-radius: 14px;
+      background: rgb(255 255 255 / .04); color: var(--paper); text-align: left; font: 600 15px/1.2 var(--type); cursor: pointer;
+    }
+
+    /* Lo flotante sube por encima de la barra inferior. */
+    .fab-wrap { bottom: calc(80px + env(safe-area-inset-bottom)); right: 16px; }
+    .status:not(:empty) { inset: auto 12px calc(84px + env(safe-area-inset-bottom)) 12px; max-width: none; }
+    .pantry-selection { inset: auto 8px calc(78px + env(safe-area-inset-bottom)); }
+    .sync-pill.is-floating {
+      position: fixed; z-index: 21; top: calc(10px + env(safe-area-inset-top)); right: 12px; margin: 0; min-height: 36px;
+    }
+
+    /* —— Cajones inferiores (bottom sheets) en lugar de ventanas centradas —— */
+    dialog:modal {
+      margin: auto 0 0; width: 100%; max-width: 100%; max-height: calc(100dvh - 24px - env(safe-area-inset-top));
+      border-radius: 22px 22px 0 0; padding-bottom: calc(16px + env(safe-area-inset-bottom)); overflow: auto; overscroll-behavior: contain;
+      animation: sheet-up 300ms cubic-bezier(.22, 1, .36, 1); transition: transform 160ms ease-out; touch-action: pan-y;
+    }
+    dialog:modal::before {
+      content: ''; display: block; width: 42px; height: 4px; margin: 2px auto 10px; border-radius: 2px; background: rgb(255 255 255 / .28);
+    }
+    dialog:modal .dialog-actions { position: sticky; bottom: calc(-16px - env(safe-area-inset-bottom)); padding-block: 10px;
+      background: linear-gradient(transparent, rgb(10 10 12 / .92) 30%); }
+    dialog:modal .dialog-actions .button { flex: 1 1 auto; min-height: 48px; }
+    #pantry-fields, .goals-fields { grid-template-columns: minmax(0, 1fr) !important; }
+
+    /* —— Simulador: pestañas por día y barra de proyección fija y compacta —— */
+    .sim-day-tabs {
+      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px;
+      margin: 0 0 8px; padding: 4px; border: 1px solid rgb(255 255 255 / .08); border-radius: 14px; background: rgb(10 10 12 / .8); backdrop-filter: blur(16px);
+    }
+    .sim-day-tabs button {
+      appearance: none; min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--muted);
+      font: 600 13px/1 var(--secondary); cursor: pointer;
+    }
+    .sim-day-tabs [aria-selected="true"] { background: rgb(255 255 255 / .12); color: var(--paper); box-shadow: inset 0 -3px 0 rgb(255 255 255 / .55); }
+    .simulator-live { position: sticky; top: 0; z-index: 3; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .live-card { padding: 8px 10px; }
+    .live-card .pantry-meta { display: none; }
+    .live-value { font-size: 16px; }
+    .live-label { font-size: 9.5px; }
+    .live-delta { position: static; justify-self: start; margin-top: 2px; font-size: 10.5px; }
+    #simulator.view { width: auto; }
+    #simulator-grid[data-mobile-day] .simulator-scroll { overflow: visible; }
+    #simulator-grid[data-mobile-day] .simulator-scroll table { min-width: 0; table-layout: fixed; width: 100%; }
+    #simulator-grid[data-mobile-day] .simulator-scroll table :is(th, td):first-child { width: 92px; }
+    #simulator-grid[data-mobile-day] .simulator-slot-cell { flex-direction: column; align-items: flex-start; gap: 4px; }
+    #simulator-grid[data-mobile-day] .slot-more { position: static; width: 44px; height: 44px; }
+    #simulator-grid[data-mobile-day] .simulator-scroll table :is(th, td):not(:first-child) { display: none; }
+    #simulator-grid[data-mobile-day="1"] .simulator-scroll table :is(th, td):nth-child(2),
+    #simulator-grid[data-mobile-day="2"] .simulator-scroll table :is(th, td):nth-child(3),
+    #simulator-grid[data-mobile-day="3"] .simulator-scroll table :is(th, td):nth-child(4),
+    #simulator-grid[data-mobile-day="4"] .simulator-scroll table :is(th, td):nth-child(5),
+    #simulator-grid[data-mobile-day="5"] .simulator-scroll table :is(th, td):nth-child(6),
+    #simulator-grid[data-mobile-day="6"] .simulator-scroll table :is(th, td):nth-child(7),
+    #simulator-grid[data-mobile-day="7"] .simulator-scroll table :is(th, td):nth-child(8) { display: table-cell; }
+    .sim-tools { opacity: 1; flex-direction: row; }
+    .sim-tool { width: 36px; height: 36px; }
+    .simulator .view-header .actions, #simulator .view-header .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+
+    /* —— Agenda: totales arriba, filtros deslizables, grilla compacta y detalle del día debajo —— */
+    .agenda-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .agenda-summary > div { padding: 10px; }
+    .agenda-summary dt { font-size: 9.5px; letter-spacing: .04em; }
+    .agenda-summary dd, .agenda-summary .fc-figure { font-size: 14px; line-height: 1.25; }
+    .home-agenda .section-header { padding-right: 72px; }
+    .agenda-filters { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 4px; scrollbar-width: none; }
+    .agenda-filters > * { flex: none; scroll-snap-align: start; min-height: 44px; }
+    .fc-cell { min-height: 46px; padding: 4px; }
+    .fc-layout { gap: 12px; }
+
+    /* —— Despensa, Compras y Objetivos con una mano —— */
+    .pantry-states { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .pantry-state { flex: none; }
+    .shop-summary { position: static; }
+    .goals-header { grid-template-columns: minmax(0, 1fr); }
+    .view-header .actions { flex-wrap: wrap; }
+  }
+
+  @keyframes sheet-up { from { transform: translateY(48px); opacity: .5; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    dialog:modal { animation: none; transition: none; }
+    .bottom-item, .sync-pill .sync-dot { transition: none; animation: none; }
+  }
+}

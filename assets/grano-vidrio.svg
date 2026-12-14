@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <filter id="grain">
+    <feTurbulence type="fractalNoise" baseFrequency=".81" numOctaves="1" seed="31" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer>
+      <feFuncR type="linear" slope="1.42" intercept="-.21"/>
+      <feFuncG type="linear" slope="1.42" intercept="-.21"/>
+      <feFuncB type="linear" slope="1.42" intercept="-.21"/>
+    </feComponentTransfer>
+  </filter>
+  <rect width="128" height="128" filter="url(#grain)"/>
+</svg>

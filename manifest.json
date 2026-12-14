@@ -1,0 +1,27 @@
+{
+  "name": "Indep",
+  "short_name": "Indep",
+  "description": "Finanzas personales, despensa y objetivos. Funciona sin conexión y se sincroniza con tu Google Drive.",
+  "id": "./",
+  "start_url": "./?origen=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0a0a0c",
+  "theme_color": "#0a0a0c",
+  "lang": "es-AR",
+  "dir": "ltr",
+  "categories": ["finance", "productivity", "lifestyle"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Agregar gasto", "short_name": "Gasto", "url": "./?accion=gasto", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Voy a comprar", "short_name": "Compras", "url": "./?vista=compras", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Agenda", "short_name": "Agenda", "url": "./?vista=agenda", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}

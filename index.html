@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com; style-src 'self' https://accounts.google.com; img-src 'self' blob: data: https://static.cotodigital3.com.ar https://static.cotodigital.com.ar; connect-src 'self' https:; frame-src https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Indep</title>
+  <meta name="theme-color" content="#0a0a0c">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script src="indep-web.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="agenda.css">
+  <link rel="stylesheet" href="despensa.css">
+  <link rel="stylesheet" href="glass.css">
+  <link rel="stylesheet" href="textures.css">
+  <link rel="stylesheet" href="calendario.css">
+  <link rel="stylesheet" href="simulador.css">
+  <link rel="stylesheet" href="dark-glass.css">
+  <link rel="stylesheet" href="inicio.css">
+  <link rel="stylesheet" href="fase3.css">
+  <link rel="stylesheet" href="movil.css">
+  <script src="shader.js" defer></script>
+  <script src="textures.js" defer></script>
+  <script src="apariencia.js" defer></script>
+  <script src="apariencia-admin.js" defer></script>
+  <script src="notas.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="inicio.js" defer></script>
+  <script src="paleta.js" defer></script>
+  <script src="agenda.js" defer></script>
+  <script src="despensa.js" defer></script>
+  <script src="grupos.js" defer></script>
+  <script src="asistente.js" defer></script>
+  <script src="coto.js" defer></script>
+  <script src="compras.js" defer></script>
+  <script src="objetivos.js" defer></script>
+  <script src="sync-ui.js" defer></script>
+  <script src="movil.js" defer></script>
+</head>
+<body>
+  <canvas id="liquid-background" aria-hidden="true" hidden></canvas>
+  <svg class="glass-filters" aria-hidden="true" focusable="false" width="0" height="0">
+    <filter id="glass-grain" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".81" numOctaves="1" seed="31" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  0 0 0 0 1"/>
+      <feComponentTransfer result="grain">
+        <feFuncR type="linear" slope="1.42" intercept="-.21"/>
+        <feFuncG type="linear" slope="1.42" intercept="-.21"/>
+        <feFuncB type="linear" slope="1.42" intercept="-.21"/>
+      </feComponentTransfer>
+      <!-- Grano centrado: fondo + k2·ruido + k4 (k4 = −k2/2), visible también sobre negro. -->
+      <feComposite id="glass-grain-mix" in="grain" in2="SourceGraphic" operator="arithmetic" k1="0" k2="0" k3="1" k4="0"/>
+    </filter>
+    <!-- Tinte del vidrio con modo de fusión propio (solo cuando el modo no es Normal). -->
+    <filter id="glass-tint" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+      <feFlood id="glass-tint-flood" flood-color="#030307" flood-opacity="0.27" result="tint"/>
+      <feBlend id="glass-tint-blend" in="tint" in2="SourceGraphic" mode="normal"/>
+    </filter>
+  </svg>
+  <a class="skip" href="#main">Ir al contenido</a>
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="brand"><svg class="abaco" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true" focusable="false"><defs><linearGradient id="abaco-sheen" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#8d92a6" stop-opacity="0"/><stop offset=".4" stop-color="#8d92a6" stop-opacity=".5"/><stop offset=".5" stop-color="#8d92a6" stop-opacity="0"/><stop offset=".6" stop-color="#8d92a6" stop-opacity=".5"/><stop offset="1" stop-color="#8d92a6" stop-opacity="0"/></linearGradient><path id="abaco-n0" d="M27.57 9.55a4.63 4.63 0 1 1 9.26 0a4.63 4.63 0 1 1 -9.26 0Z"/><clipPath id="abaco-k0"><use href="#abaco-n0"/></clipPath><path id="abaco-n1" d="M22 16.9C26.7 16.9 28.05 19.16 32.25 19.16S37.8 16.9 42.5 16.9V24.1C37.8 24.1 36.45 21.84 32.25 21.84S26.7 24.1 22 24.1ZM17.28 20.5a4.72 4.72 0 1 1 9.44 0a4.72 4.72 0 1 1 -9.44 0ZM37.78 20.5a4.72 4.72 0 1 1 9.44 0a4.72 4.72 0 1 1 -9.44 0Z"/><clipPath id="abaco-k1"><use href="#abaco-n1"/></clipPath><path id="abaco-n2" d="M12 28.4C16.7 28.4 17.55 30.66 21.75 30.66S26.8 28.4 31.5 28.4V35.6C26.8 35.6 25.95 33.34 21.75 33.34S16.7 35.6 12 35.6ZM7.28 32a4.72 4.72 0 1 1 9.44 0a4.72 4.72 0 1 1 -9.44 0ZM26.78 32a4.72 4.72 0 1 1 9.44 0a4.72 4.72 0 1 1 -9.44 0Z"/><clipPath id="abaco-k2"><use href="#abaco-n2"/></clipPath><path id="abaco-n3" d="M48.28 32a4.72 4.72 0 1 1 9.44 0a4.72 4.72 0 1 1 -9.44 0Z"/><clipPath id="abaco-k3"><use href="#abaco-n3"/></clipPath><path id="abaco-n4" d="M21 39.9C25.7 39.9 26.55 42.16 30.75 42.16S35.8 39.9 40.5 39.9V47.1C35.8 47.1 34.95 44.84 30.75 44.84S25.7 47.1 21 47.1ZM16.28 43.5a4.72 4.72 0 1 1 9.44 0a4.72 4.72 0 1 1 -9.44 0ZM35.78 43.5a4.72 4.72 0 1 1 9.44 0a4.72 4.72 0 1 1 -9.44 0Z"/><clipPath id="abaco-k4"><use href="#abaco-n4"/></clipPath><path id="abaco-n5" d="M27.07 54.45a4.63 4.63 0 1 1 9.26 0a4.63 4.63 0 1 1 -9.26 0Z"/><clipPath id="abaco-k5"><use href="#abaco-n5"/></clipPath></defs><g class="abaco-node"><use href="#abaco-n0"/><g clip-path="url(#abaco-k0)"><rect class="abaco-sheen" fill="url(#abaco-sheen)" x="-64" y="0" width="64" height="64"/></g></g><g class="abaco-node"><use href="#abaco-n1"/><g clip-path="url(#abaco-k1)"><rect class="abaco-sheen" fill="url(#abaco-sheen)" x="-64" y="0" width="64" height="64"/></g></g><g class="abaco-node"><use href="#abaco-n2"/><g clip-path="url(#abaco-k2)"><rect class="abaco-sheen" fill="url(#abaco-sheen)" x="-64" y="0" width="64" height="64"/></g></g><g class="abaco-node"><use href="#abaco-n3"/><g clip-path="url(#abaco-k3)"><rect class="abaco-sheen" fill="url(#abaco-sheen)" x="-64" y="0" width="64" height="64"/></g></g><g class="abaco-node"><use href="#abaco-n4"/><g clip-path="url(#abaco-k4)"><rect class="abaco-sheen" fill="url(#abaco-sheen)" x="-64" y="0" width="64" height="64"/></g></g><g class="abaco-node"><use href="#abaco-n5"/><g clip-path="url(#abaco-k5)"><rect class="abaco-sheen" fill="url(#abaco-sheen)" x="-64" y="0" width="64" height="64"/></g></g></svg><span class="nav-label">Indep</span></div>
+      <button type="button" class="icon-button sidebar-toggle" id="sidebar-toggle" aria-controls="main-navigation" aria-expanded="true" aria-label="Contraer barra lateral" title="Contraer barra lateral"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+    </div>
+    <nav id="main-navigation" aria-label="Principal">
+      <div class="nav-group">
+      <button type="button" class="nav-item" data-view="home" aria-current="page"><svg class="icon animated-icon" data-icon="home" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 21h-6V10.4L12 3l8.5 7.4V21h-6"/><path class="glyph-draw" pathLength="100" d="M9.5 21v-6.6h5V21"/></svg><span class="nav-label">Inicio</span></button>
+      <button type="button" class="nav-item" data-view="history"><svg class="icon animated-icon" data-icon="flow" viewBox="0 0 24 24" aria-hidden="true"><path class="glyph-up" d="M8 19V5M4.5 8.5 8 5l3.5 3.5"/><path class="glyph-down" d="M16 5v14m-3.5-3.5L16 19l3.5-3.5"/></svg><span class="nav-label">Movimientos</span></button>
+      </div>
+      <div class="nav-group">
+      <button type="button" class="nav-item" data-view="agenda"><svg class="icon animated-icon" data-icon="agenda" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18m-13 4h.1m4 0h.1m4 0h.1m-8 3h.1m4 0h.1"/><path class="glyph-lift" d="M7 3v4m10-4v4"/></svg><span class="nav-label">Agenda</span></button>
+      <button type="button" class="nav-item" data-view="expenses"><svg class="icon animated-icon" data-icon="expenses" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><path class="glyph-bar" d="M8 16v-3"/><path class="glyph-bar" d="M13 16V9"/><path class="glyph-bar" d="M18 16V6"/></svg><span class="nav-label">Gastos</span></button>
+      </div>
+      <div class="nav-group">
+      <button type="button" class="nav-item" data-view="pantry"><svg class="icon animated-icon" data-icon="pantry" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v11.5H3z"/><path class="glyph-lid" d="M3 8l2-4h14l2 4"/><path class="glyph-handle" d="M9 12h6"/></svg><span class="nav-label">Despensa</span></button>
+      <button type="button" class="nav-item" data-view="simulator"><svg class="icon animated-icon" data-icon="simulator" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="1.5"/><path d="M3 9.5h18"/><rect class="glyph-cell" x="6" y="13" width="2.6" height="2.6"/><rect class="glyph-cell" x="10.7" y="13" width="2.6" height="2.6"/><rect class="glyph-cell" x="15.4" y="13" width="2.6" height="2.6"/></svg><span class="nav-label">Simulador</span></button>
+      <button type="button" class="nav-item" data-view="goals"><svg class="icon animated-icon" data-icon="goals" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path class="glyph-up" d="M12 12 19 5m-3 0h3v3"/></svg><span class="nav-label">Objetivos</span></button>
+      </div>
+      <div class="nav-group">
+      <button type="button" class="nav-item" data-view="settings"><svg class="icon animated-icon" data-icon="settings" viewBox="0 0 24 24" aria-hidden="true"><g class="glyph-gear"><path d="m10 3-.8 2.5-2 1-2.5-.6L3 8.7l1.8 1.9v2.8L3 15.3l1.7 2.8 2.5-.6 2 1L10 21h4l.8-2.5 2-1 2.5.6 1.7-2.8-1.8-1.9v-2.8L21 8.7l-1.7-2.8-2.5.6-2-1L14 3z"/><circle cx="12" cy="12" r="2.7"/></g></svg><span class="nav-label">Ajustes</span></button>
+      </div>
+    </nav>
+    <div class="sidebar-bottom"><button type="button" class="sync-pill" id="sync-pill" hidden><span class="sync-dot" aria-hidden="true"></span><span class="sync-pill-text">Drive</span></button><span id="version">—</span></div>
+  </aside>
+  <main id="main" tabindex="-1" aria-busy="true">
+    <section id="loading" class="notice" role="status"><span id="loading-label">Abriendo Indep…</span></section>
+    <section id="recovery" class="notice recovery" hidden>
+      <svg class="icon " aria-hidden="true"><use href="assets/iconos.svg#warning"></use></svg><h1>Recuperar datos</h1>
+      <p id="recovery-message"></p>
+      <div class="actions">
+        <button type="button" class="button primary" id="recover">Recuperar respaldo automático</button>
+        <button type="button" class="button" id="recovery-import">Importar respaldo JSON</button>
+      </div>
+    </section>
+    <section id="home" class="view" hidden aria-labelledby="home-title">
+      <header class="view-header home-header">
+        <h1 id="home-title" tabindex="-1">Inicio</h1>
+        <div class="actions">
+          <button type="button" class="recent-pill" id="recent-open" aria-haspopup="dialog"><span class="recent-pill-label">Último movimiento</span><span id="recent-pill-text" class="recent-pill-text">—</span></button>
+          <button type="button" class="button" id="pending-open"><svg class="icon animated-icon" data-icon="pending" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="glyph-hand" d="M12 7.5V12l3 2"/></svg>Pendiente<span id="pending-count" class="pending-count" hidden></span></button>
+        </div>
+      </header>
+      <section class="balance-lead" aria-labelledby="consolidated-title">
+        <h2 id="consolidated-title">Total consolidado</h2>
+        <p id="consolidated" class="total">—</p>
+        <p id="total-caption" class="total-caption">Equivalente en pesos</p>
+        <div class="projection">
+          <p class="projection-line"><span>Proyectado fin de mes</span> <strong id="projection-value">—</strong>
+            <button type="button" class="bare projection-toggle" id="projection-toggle" aria-expanded="false" aria-controls="projection-detail">Ver cálculo</button></p>
+          <div id="projection-detail" class="projection-detail" hidden></div>
+        </div>
+      </section>
+      <section class="wallets-section" aria-labelledby="wallets-title">
+        <div class="section-header">
+          <h2 id="wallets-title">Billeteras</h2>
+          <button type="button" class="button" data-operation="transfer"><svg class="icon animated-icon" data-icon="transfer" viewBox="0 0 24 24" aria-hidden="true"><path class="glyph-right" d="M3 8h16m-4-4 4 4-4 4"/><path class="glyph-left" d="M21 16H5m4-4-4 4 4 4"/></svg>Mover / Convertir</button>
+        </div>
+        <div class="wallet-grid">
+          <article class="wallet">
+            <div class="wallet-header"><span class="wallet-icon"><svg class="icon " aria-hidden="true"><use href="assets/iconos.svg#wallet"></use></svg></span><div><h3>Brubank</h3><span class="currency">ARS</span></div></div>
+            <p id="balance-brubank" class="wallet-amount">—</p>
+            <div class="wallet-actions">
+              <button type="button" class="bare" data-operation="adjustment" data-wallet="brubank"><svg class="icon " aria-hidden="true"><use href="assets/iconos.svg#edit"></use></svg>Ajustar saldo real<span class="sr-only"> de Brubank</span></button>
+              <button type="button" class="bare" data-discounts="brubank"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-7 7z"/><circle cx="7.5" cy="8" r="1.2"/></svg>Descuentos<span class="sr-only"> de Brubank</span><span class="discount-count" data-discount-count="brubank"></span></button>
+            </div>
+          </article>
+          <article class="wallet">
+            <div class="wallet-header"><span class="wallet-icon"><svg class="icon " aria-hidden="true"><use href="assets/iconos.svg#wallet"></use></svg></span><div><h3>ARC</h3><span class="currency">USD</span></div></div>
+            <p id="balance-arc" class="wallet-amount">—</p>
+            <div class="quote-block">
+              <p class="quote-line"><span id="arc-quote-label" class="quote-label">—</span>
+                <button type="button" class="icon-button quote-refresh" id="arc-quote-refresh" aria-label="Actualizar cotización" title="Actualizar cotización"><svg class="icon" aria-hidden="true"><use href="assets/iconos.svg#refresh"></use></svg></button></p>
+              <label class="quote-select">¿Cómo se cotiza esta cuenta?
+                <select id="arc-quote-source">
+                  <option value="cripto">Dólar Cripto</option>
+                  <option value="mep">Dólar MEP</option>
+                  <option value="blue">Dólar Blue</option>
+                  <option value="oficial">Dólar Oficial</option>
+                  <option value="manual">Valor manual</option>
+                </select></label>
+              <div id="arc-quote-manual" class="quote-manual" hidden>
+                <input id="arc-quote-rate" inputmode="decimal" maxlength="32" placeholder="1.500,00" aria-label="Valor manual: pesos por dólar">
+                <button type="button" class="button" id="arc-quote-save">Guardar valor</button>
+              </div>
+            </div>
+            <div class="wallet-actions">
+              <button type="button" class="bare" data-operation="adjustment" data-wallet="arc"><svg class="icon " aria-hidden="true"><use href="assets/iconos.svg#edit"></use></svg>Ajustar saldo real<span class="sr-only"> de ARC</span></button>
+              <button type="button" class="bare arc-equivalent-toggle" id="arc-equivalent-toggle" aria-expanded="false" aria-controls="arc-equivalent"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Equivalente en pesos</button>
+              <button type="button" class="bare" data-discounts="arc"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-7 7z"/><circle cx="7.5" cy="8" r="1.2"/></svg>Descuentos<span class="sr-only"> de ARC</span><span class="discount-count" data-discount-count="arc"></span></button>
+            </div>
+            <p id="arc-equivalent" class="arc-equivalent" aria-live="polite" hidden></p>
+          </article>
+        </div>
+      </section>
+      <section class="home-agenda" id="home-agenda" aria-labelledby="home-agenda-title">
+        <div class="section-header"><h2 id="home-agenda-title">Próximos en Agenda</h2><button type="button" class="bare" data-jump="agenda">Ver agenda <svg class="icon" aria-hidden="true"><use href="assets/iconos.svg#right"></use></svg></button></div>
+        <div class="home-agenda-grid">
+          <div class="home-upcoming"><ul id="home-upcoming-list" class="home-upcoming-list" aria-labelledby="home-agenda-title"></ul></div>
+          <div class="mini-cal">
+            <div class="mini-cal-head">
+              <button type="button" class="icon-button" id="mini-prev" aria-label="Mes anterior"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+              <h3 id="mini-cal-title" aria-live="polite"></h3>
+              <button type="button" class="icon-button" id="mini-next" aria-label="Mes siguiente"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
+            </div>
+            <div class="mini-cal-weekdays" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+            <div id="mini-cal-grid" class="mini-cal-grid" role="group" aria-labelledby="mini-cal-title"></div>
+            <p id="mini-cal-day" class="mini-cal-day" aria-live="polite"></p>
+            <p class="mini-cal-legend"><span class="dot is-income"></span>Ingresos pendientes <span class="dot is-payment"></span>Pagos <span class="dot is-discount"></span>Descuentos <span class="dot is-shopping"></span>Compra</p>
+          </div>
+        </div>
+      </section>
+      <div class="fab-wrap">
+        <button type="button" class="fab" id="fab" popovertarget="fab-menu" aria-label="Cargar un movimiento" title="Cargar un movimiento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div id="fab-menu" class="fab-menu" popover aria-label="Cargar">
+          <button type="button" data-operation="expense">Gasto</button>
+          <button type="button" data-operation="income">Ingreso</button>
+          <button type="button" data-operation="transfer">Mover entre billeteras</button>
+        </div>
+      </div>
+    </section>
+    <section id="history" class="view" hidden aria-labelledby="history-title">
+      <header class="view-header">
+        <h1 id="history-title" tabindex="-1">Movimientos</h1>
+        <div class="actions">
+          <button type="button" class="button" data-operation="income"><svg class="icon animated-icon" data-icon="income" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="glyph-drop" d="M12 6.8v9m-4-4 4 4 4-4"/></svg>Ingreso</button>
+          <button type="button" class="button primary" data-operation="expense"><svg class="icon animated-icon" data-icon="plus" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path class="glyph-plus" d="M12 8v8m-4-4h8"/></svg>Gasto</button>
+        </div>
+      </header>
+      <div class="filters">
+        <label>Tipo<select id="filter-type"><option value="">Todos</option><option value="income">Ingresos</option><option value="expense">Gastos</option><option value="adjustment">Ajustes</option><option value="transfer">Transferencias</option></select></label>
+        <label>Billetera<select id="filter-wallet"><option value="">Todas</option><option value="brubank">Brubank</option><option value="arc">ARC</option></select></label>
+        <label>Categoría<select id="filter-category"><option value="">Todas</option></select></label>
+        <div class="date-field"><label for="filter-from">Desde</label><input id="filter-from" type="date"></div>
+        <div class="date-field"><label for="filter-to">Hasta</label><input id="filter-to" type="date"></div>
+      </div>
+      <div id="history-rows"></div>
+    </section>
+    <section id="agenda" class="view" hidden aria-labelledby="agenda-title"></section>
+    <section id="expenses" class="view" hidden aria-labelledby="expenses-title"></section>
+    <section id="pantry" class="view" hidden aria-labelledby="pantry-title"></section>
+    <section id="simulator" class="view" hidden aria-labelledby="simulator-title"></section>
+    <section id="goals" class="view" hidden aria-labelledby="goals-title"></section>
+    <section id="settings" class="view" hidden aria-labelledby="settings-title">
+      <header class="view-header"><h1 id="settings-title" tabindex="-1">Ajustes</h1></header>
+      <section class="settings-block appearance" aria-labelledby="appearance-title">
+        <header class="appearance-header">
+          <div><h2 id="appearance-title">Apariencia</h2><p id="shader-title">Fondo animado y estilo de las ventanas</p></div>
+        </header>
+        <div class="appearance-presets" role="region" aria-label="Estilos listos y estética por defecto">
+          <div id="preset-grid" class="preset-grid preset-row" role="group" aria-label="Estilos listos"></div>
+          <div class="appearance-default-actions">
+            <button type="button" class="button primary" id="appearance-save-default">Guardar estética actual como defecto</button>
+            <button type="button" id="appearance-reset" class="button">Restaurar estética por defecto</button>
+          </div>
+          <p id="shader-status" class="shader-status" role="status" hidden></p>
+        </div>
+
+        <details class="appearance-group" open>
+          <summary><span class="group-title">1 · Color y luz base</span><span class="group-hint">Shader, color, opacidad, fusión y luminosidad</span></summary>
+          <div class="appearance-group-body appearance-controls">
+            <label class="shader-switch"><span>Activar shader</span><input id="shader-enabled" class="appearance-switch" type="checkbox" role="switch" checked></label>
+            <div class="shader-color-control">
+              <label for="shader-color">Color de la luz</label>
+              <div class="shader-color-row">
+                <input id="shader-color" type="color" value="#9f9ffe">
+                <input id="shader-hex" type="text" value="#9F9FFE" aria-label="Color de la luz en hexadecimal" maxlength="7" spellcheck="false" autocomplete="off">
+                <button type="button" class="button" id="shader-white">Restaurar blanco</button>
+              </div>
+            </div>
+            <div class="appearance-range"><label for="shader-opacity">Opacidad</label><output id="opacity-value" for="shader-opacity">88%</output><input id="shader-opacity" type="range" min="0" max="100" value="88"></div>
+            <div class="texture-blend-control"><label for="shader-color-blend">Modo de fusión de color (shader)</label>
+              <select id="shader-color-blend">
+                <option value="0">Tintar</option>
+                <option value="1">Normal</option>
+                <option value="2">Trama</option>
+                <option value="3">Superponer</option>
+                <option value="4">Luz suave</option>
+                <option value="5">Luz fuerte</option>
+                <option value="6">Sobreexponer color</option>
+                <option value="7" selected>Subexponer color</option>
+                <option value="8">Diferencia</option>
+                <option value="9">Color</option>
+              </select></div>
+            <div class="appearance-range"><label for="shader-color-strength">Intensidad del color</label><output id="shader-color-strength-value" for="shader-color-strength">63%</output><input id="shader-color-strength" type="range" min="0" max="100" value="63"></div>
+            <div class="appearance-range"><label for="shader-luminosity">Luminosidad</label><output id="luminosity-value" for="shader-luminosity">100%</output><input id="shader-luminosity" type="range" min="0" max="100" value="100"></div>
+          </div>
+        </details>
+
+        <details class="appearance-group" open>
+          <summary><span class="group-title">2 · Formas y movimiento</span><span class="group-hint">Capas individuales: líneas, orbes y partículas</span></summary>
+          <div class="appearance-group-body">
+            <div class="layer-add" role="group" aria-label="Agregar forma">
+              <span class="layer-add-label">+ Agregar forma</span>
+              <button type="button" class="button" data-add-layer="line">Líneas / Ondas</button>
+              <button type="button" class="button" data-add-layer="orb">Círculos / Orbes / Anillos</button>
+              <button type="button" class="button" data-add-layer="particles">Partículas</button>
+            </div>
+            <ol id="layer-list" class="layer-list" aria-label="Capas del fondo"></ol>
+          </div>
+        </details>
+
+        <details class="appearance-group">
+          <summary><span class="group-title">3 · Desenfoque y resplandor</span><span class="group-hint">Blur del shader, intensidad y radio del glow</span></summary>
+          <div class="appearance-group-body appearance-controls material-controls">
+            <div class="appearance-range"><label for="shader-blur">Desenfoque del shader</label><output id="shader-blur-value" for="shader-blur">0 px</output><input id="shader-blur" type="range" min="0" max="50" value="0"></div>
+            <div class="appearance-range"><label for="shader-glow-intensity">Intensidad de glow</label><output id="shader-glow-intensity-value" for="shader-glow-intensity">45%</output><input id="shader-glow-intensity" type="range" min="0" max="100" value="45"></div>
+            <div class="appearance-range"><label for="shader-glow-radius">Radio del glow</label><output id="shader-glow-radius-value" for="shader-glow-radius">10%</output><input id="shader-glow-radius" type="range" min="0" max="100" value="10"></div>
+            <div class="appearance-range"><label for="shader-grain">Grano del fondo</label><output id="shader-grain-value" for="shader-grain">100%</output><input id="shader-grain" type="range" min="0" max="100" value="100"></div>
+          </div>
+        </details>
+
+        <details class="appearance-group">
+          <summary><span class="group-title">4 · Textura del shader</span><span class="group-hint">Fusión, intensidad y escala</span></summary>
+          <div class="appearance-group-body appearance-controls material-controls">
+            <div class="texture-blend-control">
+              <label for="shader-texture-blend">Modo de fusión de textura (shader)</label>
+              <select id="shader-texture-blend">
+                <option value="0">Normal</option>
+                <option value="1">Multiplicar</option>
+                <option value="2">Trama</option>
+                <option value="3" selected>Superponer</option>
+                <option value="4">Luz suave</option>
+                <option value="5">Luz fuerte</option>
+                <option value="6">Sobreexponer color</option>
+                <option value="7">Subexponer color</option>
+                <option value="8">Diferencia</option>
+              </select>
+            </div>
+            <div class="appearance-range"><label for="texture-background">Intensidad de textura</label><output id="texture-background-value" for="texture-background">85%</output><input id="texture-background" type="range" min="0" max="100" value="85"></div>
+            <div class="appearance-range"><label for="shader-texture-scale">Escala de textura</label><output id="shader-texture-scale-value" for="shader-texture-scale">20%</output><input id="shader-texture-scale" type="range" min="20" max="250" value="20"></div>
+          </div>
+        </details>
+
+        <details class="appearance-group">
+          <summary><span class="group-title">5 · Vidrio y tarjetas (Dark Glass)</span><span class="group-hint">Tinte, fusión, opacidad, blur, bordes y textura</span></summary>
+          <div class="appearance-group-body">
+            <div class="appearance-controls material-controls">
+              <div class="appearance-range"><label for="surface-floor">Opacidad mínima (legibilidad)</label><output id="surface-floor-value" for="surface-floor">58%</output><input id="surface-floor" type="range" min="0" max="90" value="58"></div>
+              <div class="appearance-range"><label for="surface-blur">Desenfoque mínimo</label><output id="surface-blur-value" for="surface-blur">14 px</output><input id="surface-blur" type="range" min="0" max="40" value="14"></div>
+              <fieldset class="glass-tints">
+                <legend>Tinte base</legend>
+                <div class="glass-tint-options">
+                  <button type="button" class="button" data-glass-tint="#08080A" aria-pressed="true"><span class="glass-swatch"></span>Negro puro</button>
+                  <button type="button" class="button" data-glass-tint="#1C1C21" aria-pressed="false"><span class="glass-swatch"></span>Gris carbón</button>
+                  <button type="button" class="button" data-glass-tint="#E5E5EA" aria-pressed="false"><span class="glass-swatch"></span>Blanco humo</button>
+                  <div class="glass-custom-tint"><label for="glass-color">Tinte libre</label><input id="glass-color" type="color" value="#08080a"><output id="glass-hex" for="glass-color">#08080A</output></div>
+                </div>
+              </fieldset>
+              <div class="texture-blend-control"><label for="glass-color-blend">Modo de fusión de color (vidrio)</label>
+                <select id="glass-color-blend">
+                  <option value="normal" selected>Normal</option>
+                  <option value="multiply">Multiplicar</option>
+                  <option value="screen">Trama</option>
+                  <option value="overlay">Superponer</option>
+                  <option value="soft-light">Luz suave</option>
+                  <option value="hard-light">Luz fuerte</option>
+                  <option value="color-dodge">Sobreexponer color</option>
+                  <option value="color-burn">Subexponer color</option>
+                  <option value="difference">Diferencia</option>
+                  <option value="luminosity">Luminosidad</option>
+                </select></div>
+              <div class="appearance-range"><label for="glass-opacity-input">Opacidad del vidrio</label><output id="glass-opacity-value" for="glass-opacity-input">10%</output><input id="glass-opacity-input" type="range" min="0" max="100" value="10"></div>
+              <div class="appearance-range"><label for="glass-blur-input">Desenfoque (blur)</label><output id="glass-blur-value" for="glass-blur-input">0 px</output><input id="glass-blur-input" type="range" min="0" max="40" value="0"></div>
+              <div class="appearance-range"><label for="glass-border-input">Opacidad de los bordes</label><output id="glass-border-value" for="glass-border-input">2%</output><input id="glass-border-input" type="range" min="0" max="100" value="2"></div>
+            </div>
+            <div class="texture-toolbar">
+              <label class="shader-switch"><span>Textura en ventanas y botones</span><input id="texture-enabled" class="appearance-switch" type="checkbox" role="switch" checked></label>
+              <div class="texture-commands">
+                <button type="button" class="button" id="texture-pick">Cargar textura…</button>
+                <button type="button" class="button" id="texture-restore">Restaurar textura 4K</button>
+              </div>
+            </div>
+            <p class="texture-file" id="texture-file">Piedra oscura · 5.600 × 3.789</p>
+            <p id="texture-status" class="shader-status" role="status" hidden></p>
+            <div class="appearance-controls material-controls texture-controls">
+              <div class="texture-blend-control">
+                <label for="glass-texture-blend">Modo de fusión de la textura</label>
+                <select id="glass-texture-blend">
+                  <option value="normal" selected>Normal</option>
+                  <option value="multiply">Multiplicar</option>
+                  <option value="screen">Trama</option>
+                  <option value="overlay">Superponer</option>
+                  <option value="soft-light">Luz suave</option>
+                  <option value="hard-light">Luz fuerte</option>
+                  <option value="color-dodge">Sobreexponer color</option>
+                  <option value="color-burn">Subexponer color</option>
+                  <option value="difference">Diferencia</option>
+                  <option value="luminosity">Luminosidad</option>
+                </select>
+              </div>
+              <div class="appearance-range"><label for="texture-contrast">Contraste de la textura</label><output id="texture-contrast-value" for="texture-contrast">50%</output><input id="texture-contrast" type="range" min="50" max="200" value="50"></div>
+              <div class="appearance-range"><label for="texture-opacity">Opacidad de la textura</label><output id="texture-opacity-value" for="texture-opacity">2%</output><input id="texture-opacity" type="range" min="0" max="100" value="2"></div>
+              <div class="appearance-range"><label for="texture-scale">Escala de la textura</label><output id="texture-scale-value" for="texture-scale">20%</output><input id="texture-scale" type="range" min="20" max="250" value="20"></div>
+              <div class="appearance-range"><label for="texture-grain">Ruido de ventanas</label><output id="texture-grain-value" for="texture-grain">11%</output><input id="texture-grain" type="range" min="0" max="100" value="11"></div>
+            </div>
+          </div>
+        </details>
+      </section>
+      <section class="settings-block" aria-labelledby="settings-mep">
+        <h2 id="settings-mep">Cotización Dólar MEP</h2>
+        <p>El consolidado usa la punta de compra. En modo manual se usa el mismo valor para ambas puntas.</p>
+        <form id="mep-form">
+          <label>Modo<select name="mode"><option value="auto">Automático · DolarApi</option><option value="manual">Manual</option></select></label>
+          <label id="manual-group" hidden>ARS por USD<input name="rate" inputmode="decimal" maxlength="32" placeholder="1.650,00"></label>
+          <button type="submit" class="button primary">Guardar cotización</button>
+        </form>
+        <div class="mep">
+          <div>
+            <div class="mep-line"><svg class="mep-signal" viewBox="0 0 34 24" aria-hidden="true"><g class="mep-waves"><path pathLength="100" d="M3 9a20 20 0 0 1 28 0"/><path pathLength="100" d="M8 13a13 13 0 0 1 18 0"/><path pathLength="100" d="M13 17a6 6 0 0 1 8 0"/></g><g class="mep-dots"><circle cx="9" cy="21" r="1.65"/><circle cx="17" cy="21" r="1.65"/><circle cx="25" cy="21" r="1.65"/></g></svg><strong>Dólar MEP</strong><span id="quote-source">—</span></div>
+            <div id="quote-values" class="mep-values">Consultando cotización…</div>
+            <div id="quote-date" class="mep-date"></div>
+          </div>
+          <button type="button" class="icon-button" id="refresh" aria-label="Actualizar dólar MEP" title="Actualizar dólar MEP"><svg class="icon " aria-hidden="true"><use href="assets/iconos.svg#refresh"></use></svg></button>
+        </div>
+      </section>
+      <section class="settings-block sync-block" id="sync-settings" aria-labelledby="settings-sync">
+        <h2 id="settings-sync">Sincronización con Google Drive</h2>
+        <p>Cada cambio se guarda primero en este dispositivo (funciona sin internet) y se sincroniza solo con un archivo privado en tu Google Drive que solo Indep puede ver. Lo que cargás en el celular aparece en la PC y al revés.</p>
+        <div class="sync-status-row">
+          <span id="sync-status-text" class="sync-status" data-phase="off" role="status" aria-live="polite">Sin conectar</span>
+          <button type="button" class="icon-button sync-now" id="sync-now" aria-label="Sincronizar ahora" title="Sincronizar ahora" hidden><svg class="icon" aria-hidden="true"><use href="assets/iconos.svg#refresh"></use></svg></button>
+        </div>
+        <form id="sync-form" class="sync-form" autocomplete="off">
+          <label>Client ID de Google<input name="googleClientId" maxlength="200" spellcheck="false" placeholder="123456-abc.apps.googleusercontent.com"></label>
+          <label id="sync-secret-field" hidden>Secreto del cliente (solo en esta PC, no se sube a Drive)<input name="clientSecret" type="password" maxlength="200" spellcheck="false" placeholder="GOCSPX-…"></label>
+          <p id="sync-error" class="form-error" role="alert" hidden></p>
+          <div class="sync-actions">
+            <button type="submit" class="button primary" id="sync-connect">Conectar con Google Drive</button>
+            <button type="button" class="bare is-danger" id="sync-disconnect" hidden>Desconectar</button>
+          </div>
+        </form>
+        <details class="sync-help">
+          <summary>Cómo obtener el Client ID (gratis, una sola vez)</summary>
+          <ol>
+            <li>Entrá a <strong>console.cloud.google.com</strong> con tu cuenta y creá un proyecto (ej. "Indep").</li>
+            <li>En <strong>APIs y servicios → Biblioteca</strong>, activá <strong>Google Drive API</strong>.</li>
+            <li>En <strong>Pantalla de consentimiento de OAuth</strong> elegí "Externo", completá el nombre y agregá tu mail como usuario de prueba.</li>
+            <li>En <strong>Credenciales → Crear credenciales → ID de cliente de OAuth</strong> elegí <strong>Aplicación web</strong>.</li>
+            <li>En <strong>Orígenes de JavaScript autorizados</strong> agregá la dirección de tu GitHub Pages (ej. https://tu-usuario.github.io).</li>
+            <li>En <strong>URI de redireccionamiento autorizados</strong> agregá <strong>http://localhost:53682/oauth</strong> (para la PC).</li>
+            <li>Copiá el <strong>ID de cliente</strong> acá. En la PC pegá también el <strong>Secreto del cliente</strong>.</li>
+          </ol>
+        </details>
+        <h3 class="sync-subtitle">Puente de Coto Digital</h3>
+        <form id="coto-proxy-form" class="sync-form" autocomplete="off">
+          <label>URL del puente Coto (Cloudflare Worker)<input name="cotoProxyUrl" type="url" maxlength="300" spellcheck="false" placeholder="https://indep-coto.tu-usuario.workers.dev"></label>
+          <div class="sync-actions"><button type="submit" class="button">Guardar URL del puente</button></div>
+        </form>
+        <p class="sync-note">En la PC, Coto funciona aunque no haya puente. En el celular hace falta. El código listo para pegar está en <strong>cloudflare-worker/coto-proxy.js</strong>, con las instrucciones arriba de todo.</p>
+      </section>
+      <section class="settings-block" aria-labelledby="settings-data">
+        <h2 id="settings-data">Datos y respaldos</h2>
+        <p>Indep guarda cada cambio al instante y hace copias de seguridad solas cada 15 minutos y al cerrar. Conserva las 10 más recientes.</p>
+        <p id="data-path" class="file-path"></p>
+        <button type="button" class="button" id="backup-open"><svg class="icon animated-icon" data-icon="archive" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8v12h16V8m-11 4h6"/><path class="glyph-motion" d="M3 4h18v4H3z"/></svg>Copias de seguridad</button>
+      </section>
+      <section class="settings-block" aria-labelledby="settings-about">
+        <h2 id="settings-about">Acerca de Indep</h2>
+        <p id="about-version"></p>
+        <button type="button" class="button" id="changelog-open"><svg class="icon animated-icon" data-icon="list" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h.1M4 12h.1M4 18h.1"/><path class="glyph-motion" d="M9 6h11M9 12h11M9 18h11"/></svg>Ver historial de cambios</button>
+      </section>
+    </section>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+  </main>
+  <dialog id="finance-dialog" aria-labelledby="operation-title">
+    <header class="dialog-header"><h2 id="operation-title"></h2><button type="button" class="icon-button" data-dismiss aria-label="Cerrar"><svg class="icon " aria-hidden="true"><use href="assets/iconos.svg#close"></use></svg></button></header>
+    <form id="finance-form">
+      <div id="regular-fields">
+        <label><span id="amount-label">Monto</span><input id="amount" name="amount" inputmode="decimal" maxlength="32" placeholder="0,00" autofocus></label>
+        <label id="category-group">Categoría<select name="categoryId"></select></label>
+        <label id="wallet-group">Billetera<select name="walletId"><option value="brubank">Brubank · ARS</option><option value="arc">ARC · USD</option></select></label>
+      </div>
+      <div id="transfer-fields" hidden>
+        <label>Desde<select name="fromWalletId"><option value="arc">ARC · USD</option><option value="brubank">Brubank · ARS</option></select></label>
+        <label>Hacia<input id="transfer-to" readonly></label>
+        <label><span id="debit-label">Importe que sale</span><input name="debit" inputmode="decimal" maxlength="32" placeholder="0,00"></label>
+        <label><span id="credit-label">Importe que entra</span><input name="credit" inputmode="decimal" maxlength="32" placeholder="0,00"></label>
+        <p id="transfer-hint" class="field-hint">Ingresá los dos importes de la operación real.</p>
+      </div>
+      <div class="date-field" id="date-group"><label for="operation-date">Fecha</label><input id="operation-date" type="date" name="date"></div>
+      <fieldset id="recurrence-group" class="segmented">
+        <legend>¿Se repite?</legend>
+        <label><input type="radio" name="recurring" value="" checked>Por única vez</label>
+        <label><input type="radio" name="recurring" value="monthly">Se repite todos los meses</label>
+      </fieldset>
+      <fieldset id="discount-group" class="discount-choice" hidden>
+        <legend>Descuentos de hoy en esta billetera</legend>
+        <div id="discount-options" class="discount-options"></div>
+        <p id="discount-preview" class="field-hint" aria-live="polite"></p>
+      </fieldset>
+      <div id="finance-note"></div>
+      <p class="form-error" id="finance-error" role="alert" hidden></p>
+      <footer class="dialog-actions"><button type="button" class="button" data-dismiss>Cancelar</button><button type="submit" class="button primary" id="save-operation">Guardar</button></footer>
+    </form>
+  </dialog>
+  <dialog id="sync-choice-dialog" class="sync-choice" aria-labelledby="sync-choice-title">
+    <h2 id="sync-choice-title">Ya hay datos de Indep en tu Google Drive</h2>
+    <p>Este dispositivo también tiene datos propios. ¿Cómo querés combinarlos? En cualquier caso, antes se guarda una copia de seguridad local.</p>
+    <div class="sync-choice-options">
+      <button type="button" class="button primary" data-sync-choice="merge"><strong>Fusionar todo</strong><small>Junta los movimientos, productos y eventos de los dos lados</small></button>
+      <button type="button" class="button" data-sync-choice="remote"><strong>Usar los datos de Drive</strong><small>Este dispositivo queda igual a lo que está en Drive</small></button>
+      <button type="button" class="button" data-sync-choice="local"><strong>Subir los de este dispositivo</strong><small>Drive queda igual a lo que tenés acá</small></button>
+    </div>
+    <button type="button" class="bare" data-sync-choice="">Decidir después</button>
+  </dialog>
+  <dialog id="recent-dialog" class="recent-dialog" aria-labelledby="recent-title">
+    <header class="dialog-header"><h2 id="recent-title">Movimientos</h2><button type="button" class="icon-button" data-dismiss aria-label="Cerrar"><svg class="icon " aria-hidden="true"><use href="assets/iconos.svg#close"></use></svg></button></header>
+    <div class="recent-tools">
+      <input type="search" id="recent-search" placeholder="Buscar por nota, categoría o importe…" aria-label="Buscar movimientos" autocomplete="off">
+      <div class="recent-filters">
+        <select id="recent-wallet" aria-label="Billetera"><option value="">Todas las billeteras</option><option value="brubank">Brubank</option><option value="arc">ARC</option></select>
+        <div class="recent-types" role="group" aria-label="Tipo de movimiento">
+          <button type="button" class="agenda-tab" data-recent-type="" aria-pressed="true">Todos</button>
+          <button type="button" class="agenda-tab" data-recent-type="income" aria-pressed="false">Ingresos</button>
+          <button type="button" class="agenda-tab" data-recent-type="expense" aria-pressed="false">Gastos</button>
+          <button type="button" class="agenda-tab" data-recent-type="transfer" aria-pressed="false">Movidos</button>
+        </div>
+      </div>
+      <div class="recent-quick" role="group" aria-label="Carga rápida">
+        <button type="button" class="button" data-quick="expense">+ Gasto</button>
+        <button type="button" class="button" data-quick="income">+ Ingreso</button>
+        <button type="button" class="button" data-quick="transfer">Mover</button>
+      </div>
+    </div>
+    <ul id="recent-list" class="recent-list" aria-live="polite"></ul>
+    <footer class="dialog-actions"><button type="button" class="button primary" id="recent-history">Ver historial completo</button></footer>
+  </dialog>
+  <dialog id="discount-dialog" class="discount-dialog" aria-labelledby="discount-title">
+    <header class="dialog-header"><h2 id="discount-title">Descuentos</h2><button type="button" class="icon-button" data-dismiss aria-label="Cerrar"><svg class="icon " aria-hidden="true"><use href="assets/iconos.svg#close"></use></svg></button></header>
+    <p>Cargá los descuentos de esta billetera o tarjeta. Al registrar un gasto ese día, Indep te ofrece aplicarlo y marca los días convenientes en el calendario.</p>
+    <ul id="discount-list" class="discount-list"></ul>
+    <form id="discount-form" class="discount-form" novalidate>
+      <h3 id="discount-form-title" class="discount-wide">Nuevo descuento</h3>
+      <label class="discount-wide">Comercio<input name="merchant" maxlength="60" autocomplete="off" required placeholder="Ej.: Coto…"></label>
+      <fieldset class="discount-days discount-wide"><legend>Días</legend>
+        <label><input type="checkbox" name="weekdays" value="1">Lun</label><label><input type="checkbox" name="weekdays" value="2">Mar</label><label><input type="checkbox" name="weekdays" value="3">Mié</label><label><input type="checkbox" name="weekdays" value="4">Jue</label><label><input type="checkbox" name="weekdays" value="5">Vie</label><label><input type="checkbox" name="weekdays" value="6">Sáb</label><label><input type="checkbox" name="weekdays" value="7">Dom</label>
+      </fieldset>
+      <label>Descuento (%)<input name="percent" type="number" min="1" max="100" step="1" inputmode="numeric" required placeholder="20"></label>
+      <label>Tope (opcional)<input name="cap" inputmode="decimal" maxlength="20" placeholder="Sin tope"></label>
+      <label>El tope es<select name="capPeriod"><option value="operation">Por compra</option><option value="month">Por mes</option></select></label>
+      <label>Dónde<select name="channel"><option value="ambos">Presencial y online</option><option value="presencial">Presencial</option><option value="online">Online</option></select></label>
+      <p id="discount-error" class="form-error discount-wide" role="alert" hidden></p>
+      <footer class="dialog-actions discount-wide">
+        <button type="button" class="button" id="discount-cancel-edit" hidden>Cancelar edición</button>
+        <button type="submit" class="button primary" id="discount-submit">Agregar descuento</button>
+      </footer>
+    </form>
+  </dialog>
+  <dialog id="backup-dialog" class="backup-dialog" aria-labelledby="backup-title">
+    <header class="dialog-header"><h2 id="backup-title">Copias de seguridad</h2><button type="button" class="icon-button" data-dismiss aria-label="Cerrar"><svg class="icon " aria-hidden="true"><use href="assets/iconos.svg#close"></use></svg></button></header>
+    <p>Tus datos se copian solos. Si querés, guardá una copia ahora o volvé a una anterior.</p>
+    <div class="backup-now">
+      <button type="button" class="button primary" id="export"><svg class="icon animated-icon" data-icon="download" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v4h16v-4"/><path class="glyph-motion" d="M12 4v12m-4-4 4 4 4-4"/></svg>Guardar una copia ahora</button>
+      <p id="backup-saved" class="backup-saved" role="status" hidden><span id="backup-saved-text"></span> <button type="button" class="bare" id="backup-show">Mostrar en la carpeta</button></p>
+    </div>
+    <h3 class="backup-heading">Volver a una copia anterior</h3>
+    <ul id="backup-list" class="backup-list" aria-live="polite"></ul>
+    <button type="button" class="bare backup-other" id="import"><svg class="icon animated-icon" data-icon="upload" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v4h16v-4"/><path class="glyph-motion" d="M12 16V4m-4 4 4-4 4 4"/></svg>Buscar otro archivo de copia…</button>
+    <p class="form-error" id="backup-error" role="alert" hidden></p>
+  </dialog>
+  <dialog id="changelog-dialog" class="changelog" aria-labelledby="changelog-title">
+    <header class="dialog-header"><h2 id="changelog-title">Historial de cambios</h2><button type="button" class="icon-button" data-dismiss aria-label="Cerrar"><svg class="icon " aria-hidden="true"><use href="assets/iconos.svg#close"></use></svg></button></header>
+    <div id="changelog-content" class="changelog-content"></div>
+  </dialog>
+</body>
+</html>
